@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alunos Cadastrados</title>
+    <style>
+        body { font-family: system-ui, Arial, sans-serif; background: #f4f6f8;
+               display: flex; justify-content: center; padding: 40px; color: #1f2937; }
+        .card { background: #fff; padding: 32px; border-radius: 12px;
+                box-shadow: 0 4px 16px rgba(0,0,0,.08); width: 100%; max-width: 560px; }
+        h1 { font-size: 22px; margin: 0 0 24px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+        th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; font-size: 15px; }
+        th { background: #f9fafb; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #6b7280; }
+        .vazio { color: #6b7280; font-style: italic; margin-bottom: 24px; }
+        a.btn { display: inline-block; padding: 10px 18px; background: #2563eb; color: #fff;
+                text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 15px; }
+        a.btn:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+    <!--
+        VIEW
+        ----
+        Só APRESENTA os dados recebidos do Controller (atributo "alunos").
+        Não busca dados, não valida, não conhece regra de negócio.
+    -->
+    <div class="card">
+        <h1>Alunos Cadastrados</h1>
+
+        <p class="vazio" th:if="${#lists.isEmpty(alunos)}">Nenhum aluno cadastrado ainda.</p>
+
+        <table th:unless="${#lists.isEmpty(alunos)}">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Matrícula</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="aluno : ${alunos}">
+                    <td th:text="${aluno.nome}">Nome</td>
+                    <td th:text="${aluno.matricula}">Matrícula</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a class="btn" href="/alunos">Cadastrar outro aluno</a>
+    </div>
+</body>
+</html>
